@@ -1,21 +1,38 @@
 <main
   id="main"
   tabindex="-1"
-  class="flex flex-1 flex-col items-center justify-center bg-white px-4 py-16 text-center text-coal md:py-24"
+  class="flex flex-1 flex-col items-center justify-center bg-white px-4 py-10 text-center text-coal md:py-8"
 >
-  <!-- Files are pre-generated in public/images from the transparent PNG artwork. -->
-  <img
-    src="/images/canyon-hula-1200.webp"
-    srcset="/images/canyon-hula-640.webp 640w, /images/canyon-hula-1200.webp 1200w"
-    sizes="(min-width: 640px) 560px, calc(100vw - 32px)"
-    width="1200"
-    height="1099"
-    alt="Canyon: a hula dancer between two palm trees in front of a yellow sun. Built Between Worlds, est. 2026."
-    fetchpriority="high"
-    class="h-auto w-full max-w-[560px]"
-  />
+  <!-- Files are pre-generated in public/images from the transparent PNG artwork
+       (a static host has no image CDN). AVIF is about half the size of the WebP
+       fallback. sizes: 560px max on desktop, capped by 58svh of height there. -->
+  <picture>
+    <source
+      type="image/avif"
+      srcset="
+        /images/canyon-hula-640.avif   640w,
+        /images/canyon-hula-960.avif   960w,
+        /images/canyon-hula-1200.avif 1200w
+      "
+      sizes="(min-width: 768px) min(560px, 67svh), calc(100vw - 32px)"
+    />
+    <img
+      src="/images/canyon-hula-960.webp"
+      srcset="
+        /images/canyon-hula-640.webp   640w,
+        /images/canyon-hula-960.webp   960w,
+        /images/canyon-hula-1200.webp 1200w
+      "
+      sizes="(min-width: 768px) min(560px, 67svh), calc(100vw - 32px)"
+      width="1200"
+      height="1040"
+      alt="Canyon: a hula dancer between two palm trees in front of a yellow sun. Built Between Worlds, est. 2026."
+      fetchpriority="high"
+      class="h-auto w-full max-w-[560px] md:max-h-[58svh] md:w-auto"
+    />
+  </picture>
 
-  <h1 class="mt-10 font-display text-6xl leading-none uppercase md:text-7xl">Coming soon</h1>
+  <h1 class="mt-8 font-display text-6xl leading-none uppercase md:text-7xl">Coming soon</h1>
 
   <p class="mt-6 max-w-sm text-base leading-relaxed text-[#4a443c]">
     First drop lands soon. Follow along on Instagram for the first look.

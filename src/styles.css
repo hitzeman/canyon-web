@@ -148,12 +148,11 @@ body {
 }
 
 /* The shell renders header / router-outlet / footer, so it owns the column.
-   The padding clears the fixed header. */
+   No header on the coming-soon branch, so no padding to clear one. */
 app-root {
   display: flex;
   min-height: 100%;
   flex-direction: column;
-  padding-top: 4rem;
 }
 
 /* The routed page's host element, not its <main>, is the flex item, so it's

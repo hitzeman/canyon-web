@@ -18,18 +18,20 @@ describe('App', () => {
     expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('should render the site name in the header', async () => {
+  it('renders the coming-soon page at the root', async () => {
     const fixture = TestBed.createComponent(App);
+    await TestBed.inject(Router).navigateByUrl('/');
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('header')?.textContent).toContain('Canyon Supply Co.');
+    expect(compiled.querySelector('h1')?.textContent).toContain('Coming soon');
+    expect(compiled.querySelector('a[href*="instagram.com"]')).toBeTruthy();
   });
 
-  it('points the skip link at the current page', async () => {
+  it('sends unknown paths to the coming-soon page', async () => {
     const fixture = TestBed.createComponent(App);
-    await TestBed.inject(Router).navigateByUrl('/about');
+    const router = TestBed.inject(Router);
+    await router.navigateByUrl('/products');
     await fixture.whenStable();
-    const skipLink = (fixture.nativeElement as HTMLElement).querySelector('a[href$="#main"]');
-    expect(skipLink?.getAttribute('href')).toBe('/about#main');
+    expect(router.url).toBe('/');
   });
 });

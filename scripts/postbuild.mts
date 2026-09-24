@@ -8,21 +8,13 @@
 import { copyFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import { PAGES } from '../src/app/core/pages.ts';
-import { getProducts } from '../src/app/core/products.ts';
-import { newsletter, site } from '../src/app/core/site.ts';
+import { site } from '../src/app/core/site.ts';
 
 const baseUrl = (process.env['SITE_URL'] ?? site.url).replace(/\/$/, '');
 const outDir = join(import.meta.dirname, '..', 'dist', 'canyon-web', 'browser');
 
-const products = await getProducts();
-const paths = [
-  '/',
-  '/about',
-  '/products',
-  ...products.map((product) => `/products/${product.slug}`),
-  ...PAGES.map((page) => `/${page.slug}`),
-];
+// Coming-soon build: the home page is the only route.
+const paths = ['/'];
 
 const lastmod = new Date().toISOString();
 const urls = paths
@@ -46,9 +38,3 @@ console.log(`postbuild: sitemap.xml (${paths.length} URLs, base ${baseUrl})`);
 // Most static hosts serve /404.html for unmatched paths.
 await copyFile(join(outDir, '404', 'index.html'), join(outDir, '404.html'));
 console.log('postbuild: 404.html');
-
-if (!newsletter.action) {
-  console.warn(
-    'postbuild: warning: newsletter.action is not set in src/app/core/site.ts, so the sign-up form ships disabled.',
-  );
-}

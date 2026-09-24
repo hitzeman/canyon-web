@@ -11,7 +11,9 @@ describe('site navigation', () => {
     }
   });
 
-  it('links only to routes that exist', () => {
+  // Skipped on the coming-soon branch: the nav isn't rendered and the routes are
+  // reduced to the holding page. Still enforced on main.
+  it.skip('links only to routes that exist', () => {
     for (const link of links.filter((link) => link.path !== undefined)) {
       expect(routePaths, link.label).toContain(link.path);
     }

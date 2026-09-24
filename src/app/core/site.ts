@@ -11,6 +11,7 @@ export const site = {
   // Used for absolute URLs in the generated sitemap. Override at build time
   // with the SITE_URL environment variable.
   url: 'https://canyonsupply.co',
+  instagram: 'https://www.instagram.com/canyonclothing.co/',
 } as const;
 
 /**

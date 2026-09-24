@@ -1,0 +1,31 @@
+<main
+  id="main"
+  tabindex="-1"
+  class="flex flex-1 flex-col items-center justify-center bg-white px-4 py-16 text-center text-coal md:py-24"
+>
+  <!-- Files are pre-generated in public/images from the transparent PNG artwork. -->
+  <img
+    src="/images/canyon-hula-1200.webp"
+    srcset="/images/canyon-hula-640.webp 640w, /images/canyon-hula-1200.webp 1200w"
+    sizes="(min-width: 640px) 560px, calc(100vw - 32px)"
+    width="1200"
+    height="1099"
+    alt="Canyon: a hula dancer between two palm trees in front of a yellow sun. Built Between Worlds, est. 2026."
+    fetchpriority="high"
+    class="h-auto w-full max-w-[560px]"
+  />
+
+  <h1 class="mt-10 font-display text-6xl leading-none uppercase md:text-7xl">Coming soon</h1>
+
+  <p class="mt-6 max-w-sm text-base leading-relaxed text-[#4a443c]">
+    First drop lands soon. Follow along on Instagram for the first look.
+  </p>
+
+  <a
+    [href]="instagram"
+    target="_blank"
+    rel="noopener"
+    class="mt-8 border-b-2 border-coal pb-0.5 text-xs font-bold tracking-[0.2em] uppercase transition-colors hover:border-accent hover:text-[#8a5e05] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-coal"
+    >Instagram<span class="sr-only"> (opens in a new tab)</span></a
+  >
+</main>

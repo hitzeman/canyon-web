@@ -1,10 +1,16 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "canyon-web",
+  // Production: the coming-soon page on the live domain. The full site on main
+  // deploys to the separate "canyon-web" Worker on workers.dev.
+  "name": "canyon-web-prod",
   "compatibility_date": "2026-09-18",
   // No "main": the site is fully prerendered, so there is no Worker script to
   // run. Cloudflare serves the build output directly and static asset requests
   // are not billed.
+  "routes": [
+    { "pattern": "canyonsupply.co", "custom_domain": true },
+    { "pattern": "www.canyonsupply.co", "custom_domain": true },
+  ],
   "assets": {
     "directory": "./dist/canyon-web/browser",
     // Serve the prerendered /404 route (copied to a root 404.html by

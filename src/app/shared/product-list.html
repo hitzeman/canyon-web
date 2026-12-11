@@ -1,0 +1,43 @@
+<ul class="border-t border-line">
+  @for (product of products(); track product.slug; let i = $index) {
+    <li class="border-b border-line">
+      <a
+        [routerLink]="['/products', product.slug]"
+        class="group flex items-center gap-4 py-5 text-ink md:gap-6"
+      >
+        <span aria-hidden="true" class="self-start font-mono text-[13px] font-bold text-accent-text"
+          >{{ i + 1 < 10 ? '0' : '' }}{{ i + 1 }}</span
+        >
+        <!-- Decorative: the name next to it already labels the link. Shown square at
+             up to 160px; width is the 4:3 file at that height, for the 1x/2x srcset. -->
+        <img
+          [ngSrc]="product.images[0].src"
+          width="214"
+          height="160"
+          alt=""
+          class="aspect-square w-28 shrink-0 bg-surface object-cover md:w-40"
+        />
+        <span class="flex flex-1 flex-col gap-1.5">
+          <span
+            class="font-display text-2xl leading-[1.05] uppercase transition-colors group-hover:text-accent-text md:text-4xl"
+            >{{ product.name }}</span
+          >
+          <span class="font-mono text-sm text-muted">{{ product.price }}</span>
+        </span>
+        <svg
+          aria-hidden="true"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          class="shrink-0 transition-transform group-hover:translate-x-1"
+        >
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </svg>
+      </a>
+    </li>
+  }
+</ul>

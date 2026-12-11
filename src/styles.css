@@ -6,7 +6,8 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* Self-hosted so the site makes no third-party request at runtime. Anton is the
-   display face; DM Sans (variable weight and optical size) is the text face.
+   display face; DM Sans (variable weight and optical size) is the text face;
+   Space Mono is the label face (prices, sizes, nav).
    Latin and latin-ext subsets, from the @fontsource packages. */
 @font-face {
   font-family: 'Anton';
@@ -51,6 +52,49 @@
     U+A720-A7FF;
 }
 
+@font-face {
+  font-family: 'Space Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/space-mono-latin-400.woff2) format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Space Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/space-mono-latin-ext-400.woff2) format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Space Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/fonts/space-mono-latin-700.woff2) format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Space Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/fonts/space-mono-latin-ext-700.woff2) format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
 @theme inline {
   --color-page: var(--page);
   --color-surface: var(--surface);
@@ -65,57 +109,62 @@
   --color-muted: var(--muted);
   --color-quiet: var(--quiet);
   --color-subtle: var(--subtle);
-  --color-accent: #d4920a;
-  --color-accent-hover: #b87d08;
+  /* Brand gold, as in the logo. Fills only (with coal text on top): as text it
+     is 2.3:1 on white, so text uses accent-text instead. */
+  --color-accent: #db9b26;
+  --color-accent-hover: #c98a17;
   --color-accent-text: var(--accent-text);
   --color-accent-large: var(--accent-large);
-  --color-coal: #16130f;
+  --color-coal: #121110;
+  /* The checkout button. 5.5:1 with white text. */
+  --color-pay: #047857;
+  --color-pay-hover: #065f46;
   --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
   --font-display: Anton, Impact, 'Arial Narrow', sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-/* Semantic colors from the Figma Make design. Components use these (bg-page,
-   text-ink, border-line, ...) so they rarely need a dark: variant. Where the
-   design's value fails WCAG AA contrast it has been adjusted; the comments
-   give the original. */
+/* Semantic colors. Components use these (bg-page, text-ink, border-line, ...)
+   so they rarely need a dark: variant. Light is the "Day Session" design:
+   white, near-black ink, neutral greys. Dark is its "Night Session" twin:
+   near-black, warm bone ink, gold accents. Every text pair passes WCAG AA. */
 :root {
   --page: #ffffff;
-  --surface: #faf9f7;
-  --footer: #faf9f7;
-  --line: #e5e1db;
-  --control: #f5f3f0;
-  --control-line: #dddddd;
-  --ink: #16130f;
-  --nav: #16130f;
-  --link: #333333;
-  --body: #555555;
-  --muted: #666666;
-  --quiet: #666666; /* design: #888 in the footer */
-  --subtle: #707070; /* design: #999 and #aaa */
-  --accent-text: #9a6700; /* design: #d4920a, 2.6:1 on white */
-  --accent-large: #b87d08; /* 3.5:1, so large text only */
-  --focus: #9a6700;
+  --surface: #f5f5f5;
+  --footer: #ffffff;
+  --line: #e2e2e2;
+  --control: #ffffff;
+  --control-line: #8a8a8a; /* 3.4:1, the minimum for a field's border */
+  --ink: #121110;
+  --nav: #121110;
+  --link: #121110;
+  --body: #3a3a3a;
+  --muted: #3a3a3a;
+  --quiet: #5c5c5c;
+  --subtle: #5c5c5c;
+  --accent-text: #7a4f00; /* the gold darkened to 7:1 on white */
+  --accent-large: #7a4f00;
+  --focus: #121110;
   color-scheme: light;
 }
 
 .dark {
-  --page: #16130f;
-  --surface: #1c1915;
-  --footer: #0f0d0a;
-  --line: #2a2520;
-  --control: #2a2520;
-  --control-line: #555555;
-  --ink: #ffffff;
-  --nav: #cccccc;
-  --link: #cccccc;
-  --body: #aaaaaa;
-  --muted: #999999;
-  --quiet: #888888;
-  --subtle: #808080; /* design: #666 and #555 */
-  --accent-text: #d4920a;
-  --accent-large: #d4920a;
-  --focus: #d4920a;
+  --page: #121110;
+  --surface: #1d1b19;
+  --footer: #121110;
+  --line: #3a352e;
+  --control: #1d1b19;
+  --control-line: #7a7064;
+  --ink: #f3ebdd;
+  --nav: #f3ebdd;
+  --link: #f3ebdd;
+  --body: #cfc6b6;
+  --muted: #cfc6b6;
+  --quiet: #b8ae9c;
+  --subtle: #b8ae9c;
+  --accent-text: #db9b26;
+  --accent-large: #db9b26;
+  --focus: #db9b26;
   color-scheme: dark;
 }
 
@@ -165,24 +214,32 @@ app-root > router-outlet + * {
 }
 
 /* Recurring patterns from the design. */
+
+/* Small mono label above a heading ("DROP 001"). */
 @utility eyebrow {
-  @apply text-xs font-semibold tracking-[0.25em] text-accent-text uppercase;
+  @apply font-mono text-xs font-bold text-accent-text uppercase;
 }
 
+/* Mono label text: nav, sizes, footer links, prices. */
+@utility label-mono {
+  @apply font-mono text-[13px] font-bold uppercase;
+}
+
+/* The main call to action: a solid ink block that flips with the theme. */
 @utility btn-primary {
-  @apply inline-block bg-accent px-8 py-4 text-xs font-bold tracking-widest text-coal uppercase transition-colors hover:bg-accent-hover;
+  @apply inline-flex min-h-14 items-center justify-center bg-ink px-8 font-display text-xl tracking-wide text-page uppercase transition-opacity hover:opacity-85;
 }
 
-/* For dark backgrounds (the hero). */
-@utility btn-outline {
-  @apply inline-block border border-white/60 px-8 py-4 text-xs font-bold tracking-widest text-white uppercase transition-colors hover:border-white hover:bg-white/10;
+/* The one checkout button. */
+@utility btn-pay {
+  @apply inline-flex min-h-14 items-center justify-center gap-2.5 rounded-lg bg-pay px-8 text-[17px] font-bold text-white transition-colors hover:bg-pay-hover;
 }
 
 @utility link-underline {
-  @apply inline-block border-b-2 border-accent pb-0.5 text-xs font-bold tracking-widest text-ink uppercase;
+  @apply inline-block border-b-2 border-accent pb-0.5 font-mono text-xs font-bold text-ink uppercase;
 }
 
-/* The product gallery scrolls horizontally and the dots already show the
+/* The product gallery scrolls horizontally and the bars already show the
    position, so the native bar would only add noise. */
 @utility no-scrollbar {
   scrollbar-width: none;

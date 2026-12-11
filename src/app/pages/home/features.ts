@@ -5,7 +5,6 @@ interface Feature {
   description: string;
   /** Highlighted closing line. */
   tagline?: string;
-  icon: 'heart' | 'bag' | 'truck';
 }
 
 @Component({
@@ -18,17 +17,14 @@ export class Features {
       title: 'Small Batch',
       description: 'Screen printed 25 at a time.',
       tagline: "When it's gone, it's gone.",
-      icon: 'heart',
     },
     {
       title: 'Heavyweight Blanks',
       description: '6.5oz cotton. Built for the canyon roads and the beach.',
-      icon: 'bag',
     },
     {
       title: 'Ships in 5 Days',
       description: 'Packed by hand in California. On your doorstep fast.',
-      icon: 'truck',
     },
   ];
 }

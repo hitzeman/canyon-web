@@ -1,35 +1,38 @@
 <footer class="border-t border-line bg-footer">
-  <div class="mx-auto max-w-7xl px-6 pt-16 pb-10">
-    <div class="mb-16 grid grid-cols-2 gap-12 md:grid-cols-4">
-      <div class="col-span-2 md:col-span-1">
-        <p class="mb-4">
-          <span class="sr-only">{{ site.name }}</span>
-          <app-canyon-logo class="h-10 md:h-11" />
-        </p>
-        <p class="text-sm leading-relaxed text-subtle">
+  <div class="mx-auto max-w-7xl px-5 pt-12 pb-10 md:px-6 md:pt-16">
+    <div class="mb-12 grid grid-cols-2 gap-10 md:grid-cols-4">
+      <div class="col-span-2 flex items-center gap-4 md:col-span-1 md:flex-col md:items-start">
+        <img
+          ngSrc="/images/canyon-badge.png"
+          width="120"
+          height="120"
+          alt=""
+          class="size-16 shrink-0 md:size-20"
+        />
+        <p class="font-mono text-[13px] leading-relaxed text-subtle">
           Small-batch shirts from Mission Viejo, CA. Built between the desert and the coast.
         </p>
       </div>
 
       @for (group of footerNav; track group.heading) {
         <div>
-          <h2 class="mb-5 text-[10px] font-bold tracking-widest text-quiet uppercase">
+          <h2 class="mb-3 font-mono text-xs font-bold text-accent-text uppercase">
             {{ group.heading }}
           </h2>
-          <ul class="flex flex-col gap-3">
+          <ul class="flex flex-col">
             @for (link of group.links; track link.label) {
               <li>
                 @if (link.href) {
                   <a
                     [href]="link.href"
-                    class="text-sm text-link transition-colors hover:text-accent-text"
+                    class="label-mono inline-block py-2.5 font-normal text-link transition-colors hover:text-accent-text"
                     >{{ link.label }}</a
                   >
                 } @else {
                   <a
                     [routerLink]="link.path"
                     [fragment]="link.fragment"
-                    class="text-sm text-link transition-colors hover:text-accent-text"
+                    class="label-mono inline-block py-2.5 font-normal text-link transition-colors hover:text-accent-text"
                     >{{ link.label }}</a
                   >
                 }
@@ -41,15 +44,17 @@
     </div>
 
     <div
-      class="flex flex-col items-start justify-between gap-4 border-t border-line pt-8 text-xs text-subtle md:flex-row md:items-center"
+      class="flex flex-col items-start justify-between gap-2 border-t border-line pt-6 font-mono text-xs text-subtle uppercase md:flex-row md:items-center"
     >
-      <p>&copy; {{ year }} {{ site.name }} All rights reserved.</p>
+      <p>&copy; {{ year }} {{ site.name }}</p>
       <ul class="flex gap-6">
         @for (link of legalNav; track link.label) {
           <li>
-            <a [routerLink]="link.path" class="transition-colors hover:text-accent-text">{{
-              link.label
-            }}</a>
+            <a
+              [routerLink]="link.path"
+              class="inline-block py-2.5 transition-colors hover:text-accent-text"
+              >{{ link.label }}</a
+            >
           </li>
         }
       </ul>

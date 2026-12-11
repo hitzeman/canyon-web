@@ -1,13 +1,13 @@
-<main id="main" tabindex="-1" class="flex-1 py-24 md:py-32">
-  <div class="mx-auto max-w-7xl px-6">
-    <a routerLink="/products" class="link-underline"
+<main id="main" tabindex="-1" class="flex-1 pb-16 md:pt-10 md:pb-24">
+  <div class="mx-auto max-w-7xl md:px-6">
+    <a routerLink="/products" class="link-underline mx-5 my-4 md:mx-0 md:mt-0 md:mb-8"
       ><span aria-hidden="true">&larr;</span> All products</a
     >
 
-    <div class="mt-12 grid grid-cols-1 gap-16 md:grid-cols-2 md:gap-24">
-      <div>
+    <div class="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-16">
+      <div class="relative self-start">
         <!-- One image at a time. Scroll snapping does the swiping natively, so it
-             works before hydration and keeps touch momentum; the dots just drive
+             works before hydration and keeps touch momentum; the bars just drive
              the same scroll position. -->
         <div
           #track
@@ -32,44 +32,93 @@
         </div>
 
         @if (product().images.length > 1) {
-          <div class="mt-5 flex justify-center gap-1">
+          <!-- Story-style bars across the top. Each is a button with a 24px hit
+               area; the visible bar is the thin line inside it. -->
+          <div class="absolute inset-x-3 top-1.5 flex gap-1">
             @for (image of product().images; track image.src; let i = $index) {
               <button
                 type="button"
                 (click)="showImage(i)"
                 [attr.aria-current]="i === activeImage() ? 'true' : null"
                 [attr.aria-label]="'Show image ' + (i + 1) + ' of ' + product().images.length"
-                class="flex size-6 items-center justify-center"
+                class="flex h-6 flex-1 items-center"
               >
                 <span
                   aria-hidden="true"
-                  class="block size-2 rounded-full transition-colors"
-                  [class.bg-ink]="i === activeImage()"
-                  [class.bg-control-line]="i !== activeImage()"
+                  class="block h-[3px] w-full ring-1 ring-coal/25 transition-colors"
+                  [class.bg-accent]="i <= activeImage()"
+                  [class.bg-white]="i > activeImage()"
                 ></span>
               </button>
             }
           </div>
+          <span
+            aria-hidden="true"
+            class="absolute right-3 bottom-3 bg-page px-2 py-1 font-mono text-xs font-bold text-ink"
+            >{{ counter() }}</span
+          >
         }
       </div>
 
       <!-- Short next to the gallery, so it follows on the way down. -->
-      <div class="md:sticky md:top-24 md:self-start">
-        <p class="eyebrow mb-5">Shop</p>
-        <h1 class="mb-6 font-display text-5xl leading-none text-ink uppercase md:text-6xl">
-          {{ product().name }}
-        </h1>
-        <p class="mb-8 font-display text-4xl leading-none text-accent-large">
-          {{ product().price }}
-        </p>
-        <p class="mb-12 text-base leading-loose text-body">{{ product().description }}</p>
+      <div class="flex flex-col gap-7 px-5 md:sticky md:top-24 md:self-start md:px-0">
+        <div class="flex flex-col gap-3">
+          <p class="eyebrow">Drop 001</p>
+          <h1 class="font-display text-[52px] leading-[0.92] text-ink uppercase md:text-7xl">
+            {{ product().name }}
+          </h1>
+          <p class="font-mono text-xl font-bold text-ink">{{ product().price }}</p>
+          <p class="text-base leading-relaxed text-body">{{ product().description }}</p>
+        </div>
 
-        <h2 class="mb-5 text-xs font-bold tracking-widest text-quiet uppercase">Details</h2>
-        <ul class="grid gap-px bg-line">
-          @for (feature of product().features; track feature) {
-            <li class="bg-surface px-6 py-5 text-sm text-body">{{ feature }}</li>
-          }
-        </ul>
+        <!-- The size guide link sits on the legend's line but outside the
+             fieldset, so it isn't read as part of the group's name. -->
+        <div class="relative">
+          <fieldset>
+            <legend class="label-mono mb-1 py-2 text-ink">
+              Size <span aria-hidden="true">/</span> {{ size() }}
+            </legend>
+            <div class="grid grid-cols-5 border border-ink">
+              @for (s of product().sizes; track s) {
+                <label class="relative">
+                  <input
+                    type="radio"
+                    name="size"
+                    class="peer sr-only"
+                    [value]="s"
+                    [checked]="s === size()"
+                    (change)="size.set(s)"
+                  />
+                  <span
+                    class="flex h-13 cursor-pointer items-center justify-center font-mono text-[15px] font-bold text-ink peer-checked:bg-accent peer-checked:text-coal peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-(--focus)"
+                    >{{ s }}</span
+                  >
+                </label>
+              }
+            </div>
+          </fieldset>
+          <a
+            routerLink="/size-guide"
+            class="label-mono absolute top-0 right-0 py-2 font-normal text-accent-text"
+            >Size guide</a
+          >
+        </div>
+
+        <a
+          routerLink="/checkout"
+          [queryParams]="{ product: product().slug, size: size() }"
+          class="btn-primary w-full"
+          >Buy now — {{ product().price }}</a
+        >
+
+        <div class="border-t border-line pt-6">
+          <h2 class="mb-3 font-display text-2xl leading-none text-ink uppercase">Specs</h2>
+          <ul class="font-mono text-sm leading-loose text-muted">
+            @for (feature of product().features; track feature) {
+              <li><span aria-hidden="true">— </span>{{ feature }}</li>
+            }
+          </ul>
+        </div>
       </div>
     </div>
   </div>

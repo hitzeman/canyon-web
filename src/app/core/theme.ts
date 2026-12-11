@@ -6,7 +6,7 @@ const STORAGE_KEY = 'theme';
 /**
  * Light/dark theme, applied as the `dark` class on <html>. The prerendered HTML
  * can't know the visitor's theme, so the inline script in index.html sets that
- * class before first paint (saved choice, else the OS preference). This service
+ * class before first paint (a saved choice, else light). This service
  * reads the theme from the page rather than deciding it, and handles toggling.
  */
 @Service()

@@ -52,3 +52,14 @@ if (!newsletter.action) {
     'postbuild: warning: newsletter.action is not set in src/app/core/site.ts, so the sign-up form ships disabled.',
   );
 }
+
+const missingLinks = products.flatMap((product) =>
+  product.sizes
+    .filter((size) => !product.paymentLinks[size])
+    .map((size) => `${product.slug} ${size}`),
+);
+if (missingLinks.length) {
+  console.warn(
+    `postbuild: warning: no Stripe Payment Link in src/app/core/products.ts for ${missingLinks.join(', ')}, so checkout ships disabled for those.`,
+  );
+}

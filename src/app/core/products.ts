@@ -7,10 +7,24 @@ export interface ProductImage {
   alt: string;
 }
 
+/** Sizes in the order the size picker shows them. */
+export const SIZES = ['S', 'M', 'L', 'XL', 'XXL'] as const;
+export type Size = (typeof SIZES)[number];
+
 export interface Product {
   slug: string;
   name: string;
   price: string;
+  /** Sizes in stock, in SIZES order. */
+  sizes: Size[];
+  /**
+   * Stripe Payment Link per size (https://buy.stripe.com/...). The site has no
+   * server, so Stripe hosts the payment page; set its button colour to the
+   * site's emerald (#047857) under Settings > Branding in the Stripe dashboard.
+   * A size without a link renders its checkout button disabled, and the build
+   * prints a warning.
+   */
+  paymentLinks: Partial<Record<Size, string>>;
   summary: string;
   description: string;
   features: string[];
@@ -30,6 +44,8 @@ const PRODUCTS: Product[] = [
     slug: 'desert-skull-tee',
     name: 'Desert Skull Tee',
     price: '$32',
+    sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+    paymentLinks: {},
     summary:
       'Black heavyweight tee — small chest logo on the front, full desert skull print on the back.',
     description:

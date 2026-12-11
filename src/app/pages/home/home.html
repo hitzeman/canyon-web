@@ -1,5 +1,22 @@
 <main id="main" tabindex="-1" class="flex-1">
   <app-home-hero />
+
+  <section
+    aria-labelledby="shop-heading"
+    class="mx-auto w-full max-w-7xl px-5 py-10 md:px-6 md:py-16"
+  >
+    <div class="flex items-baseline justify-between pb-3">
+      <h2
+        id="shop-heading"
+        class="font-display text-[40px] leading-none text-ink uppercase md:text-6xl"
+      >
+        Drop 001
+      </h2>
+      <span class="font-mono text-[13px] text-quiet uppercase">{{ itemCount() }}</span>
+    </div>
+    <app-product-list [products]="products()" />
+  </section>
+
   <app-home-features />
   <app-home-story />
   <app-home-newsletter />

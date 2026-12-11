@@ -54,7 +54,7 @@
           </div>
           <span
             aria-hidden="true"
-            class="absolute right-3 bottom-3 bg-page px-2 py-1 font-mono text-xs font-bold text-ink"
+            class="absolute right-3 bottom-3 bg-page px-2 py-1 text-xs font-bold text-ink"
             >{{ counter() }}</span
           >
         }
@@ -67,7 +67,7 @@
           <h1 class="font-display text-[52px] leading-[0.92] text-ink uppercase md:text-7xl">
             {{ product().name }}
           </h1>
-          <p class="font-mono text-xl font-bold text-ink">{{ product().price }}</p>
+          <p class="text-xl font-bold text-ink">{{ product().price }}</p>
           <p class="text-base leading-relaxed text-body">{{ product().description }}</p>
         </div>
 
@@ -75,7 +75,7 @@
              fieldset, so it isn't read as part of the group's name. -->
         <div class="relative">
           <fieldset>
-            <legend class="label-mono mb-1 py-2 text-ink">
+            <legend class="label-caps mb-1 py-2 text-ink">
               Size <span aria-hidden="true">/</span> {{ size() }}
             </legend>
             <div class="grid grid-cols-5 border border-ink">
@@ -90,7 +90,7 @@
                     (change)="size.set(s)"
                   />
                   <span
-                    class="flex h-13 cursor-pointer items-center justify-center font-mono text-[15px] font-bold text-ink peer-checked:bg-accent peer-checked:text-coal peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-(--focus)"
+                    class="flex h-13 cursor-pointer items-center justify-center text-[15px] font-bold text-ink peer-checked:bg-accent peer-checked:text-coal peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-(--focus)"
                     >{{ s }}</span
                   >
                 </label>
@@ -99,7 +99,7 @@
           </fieldset>
           <a
             routerLink="/size-guide"
-            class="label-mono absolute top-0 right-0 py-2 font-normal text-accent-text"
+            class="label-caps absolute top-0 right-0 py-2 font-normal text-accent-text"
             >Size guide</a
           >
         </div>
@@ -113,7 +113,7 @@
 
         <div class="border-t border-line pt-6">
           <h2 class="mb-3 font-display text-2xl leading-none text-ink uppercase">Specs</h2>
-          <ul class="font-mono text-sm leading-loose text-muted">
+          <ul class="text-base leading-relaxed text-muted">
             @for (feature of product().features; track feature) {
               <li><span aria-hidden="true">— </span>{{ feature }}</li>
             }

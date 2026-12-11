@@ -6,8 +6,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* Self-hosted so the site makes no third-party request at runtime. Anton is the
-   display face; DM Sans (variable weight and optical size) is the text face;
-   Space Mono is the label face (prices, sizes, nav).
+   display face; DM Sans (variable weight and optical size) is the text face.
    Latin and latin-ext subsets, from the @fontsource packages. */
 @font-face {
   font-family: 'Anton';
@@ -52,49 +51,6 @@
     U+A720-A7FF;
 }
 
-@font-face {
-  font-family: 'Space Mono';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(/fonts/space-mono-latin-400.woff2) format('woff2');
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'Space Mono';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(/fonts/space-mono-latin-ext-400.woff2) format('woff2');
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
-    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
-    U+A720-A7FF;
-}
-@font-face {
-  font-family: 'Space Mono';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url(/fonts/space-mono-latin-700.woff2) format('woff2');
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'Space Mono';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url(/fonts/space-mono-latin-ext-700.woff2) format('woff2');
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
-    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
-    U+A720-A7FF;
-}
-
 @theme inline {
   --color-page: var(--page);
   --color-surface: var(--surface);
@@ -121,7 +77,7 @@
   --color-pay-hover: #065f46;
   --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
   --font-display: Anton, Impact, 'Arial Narrow', sans-serif;
-  --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 /* Semantic colors. Components use these (bg-page, text-ink, border-line, ...)
@@ -215,14 +171,14 @@ app-root > router-outlet + * {
 
 /* Recurring patterns from the design. */
 
-/* Small mono label above a heading ("DROP 001"). */
+/* Small spaced capitals above a heading ("DROP 001"). */
 @utility eyebrow {
-  @apply font-mono text-xs font-bold text-accent-text uppercase;
+  @apply text-xs font-bold tracking-[0.2em] text-accent-text uppercase;
 }
 
-/* Mono label text: nav, sizes, footer links, prices. */
-@utility label-mono {
-  @apply font-mono text-[13px] font-bold uppercase;
+/* Spaced capitals for nav, footer links and small actions. */
+@utility label-caps {
+  @apply text-[13px] font-bold tracking-wider uppercase;
 }
 
 /* The main call to action: a solid ink block that flips with the theme. */
@@ -236,7 +192,7 @@ app-root > router-outlet + * {
 }
 
 @utility link-underline {
-  @apply inline-block border-b-2 border-accent pb-0.5 font-mono text-xs font-bold text-ink uppercase;
+  @apply inline-block border-b-2 border-accent pb-0.5 text-xs font-bold tracking-wider text-ink uppercase;
 }
 
 /* The product gallery scrolls horizontally and the bars already show the

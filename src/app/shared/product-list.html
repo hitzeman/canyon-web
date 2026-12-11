@@ -5,7 +5,9 @@
         [routerLink]="['/products', product.slug]"
         class="group flex items-center gap-4 py-5 text-ink md:gap-6"
       >
-        <span aria-hidden="true" class="self-start font-mono text-[13px] font-bold text-accent-text"
+        <span
+          aria-hidden="true"
+          class="self-start text-[13px] font-bold text-accent-text tabular-nums"
           >{{ i + 1 < 10 ? '0' : '' }}{{ i + 1 }}</span
         >
         <!-- Decorative: the name next to it already labels the link. Shown square at
@@ -22,7 +24,7 @@
             class="font-display text-2xl leading-[1.05] uppercase transition-colors group-hover:text-accent-text md:text-4xl"
             >{{ product.name }}</span
           >
-          <span class="font-mono text-sm text-muted">{{ product.price }}</span>
+          <span class="text-sm text-muted">{{ product.price }}</span>
         </span>
         <svg
           aria-hidden="true"

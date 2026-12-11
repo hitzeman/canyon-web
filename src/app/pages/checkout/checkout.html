@@ -17,19 +17,17 @@
             <span class="font-display text-2xl leading-none text-ink uppercase">{{
               item.product.name
             }}</span>
-            <span class="font-mono text-[13px] text-muted uppercase"
+            <span class="text-[13px] text-muted tracking-wider uppercase"
               >Size {{ item.size }} · Qty 1</span
             >
           </div>
-          <span class="font-mono text-base font-bold text-ink">{{ item.product.price }}</span>
+          <span class="text-base font-bold text-ink">{{ item.product.price }}</span>
         </div>
-        <dl class="mt-6 flex justify-between font-mono text-base font-bold text-ink uppercase">
+        <dl class="mt-6 flex justify-between text-base font-bold text-ink tracking-wider uppercase">
           <dt>Subtotal</dt>
           <dd>{{ item.product.price }}</dd>
         </dl>
-        <p class="mt-2 font-mono text-[13px] text-muted">
-          Shipping and tax are added on the next step.
-        </p>
+        <p class="mt-2 text-sm text-muted">Shipping and tax are added on the next step.</p>
       </section>
 
       <div class="mt-8 flex flex-col gap-4">
@@ -51,15 +49,13 @@
             </svg>
             Check out — {{ item.product.price }}
           </a>
-          <p class="text-center font-mono text-[13px] text-muted">
-            Payment is handled securely by Stripe.
-          </p>
+          <p class="text-center text-sm text-muted">Payment is handled securely by Stripe.</p>
         } @else {
           <!-- No Stripe Payment Link for this size yet: see paymentLinks in products.ts. -->
           <button type="button" disabled class="btn-pay w-full cursor-not-allowed opacity-60">
             Check out — {{ item.product.price }}
           </button>
-          <p class="text-center font-mono text-[13px] text-muted">
+          <p class="text-center text-sm text-muted">
             Online checkout opens soon. To order now, email
             <a [href]="'mailto:' + site.email" class="inline-link">{{ site.email }}</a
             >.
@@ -67,12 +63,12 @@
         }
         <a
           [routerLink]="['/products', item.product.slug]"
-          class="label-mono self-center py-2 font-normal text-accent-text"
+          class="label-caps self-center py-2 font-normal text-accent-text"
           >Change size</a
         >
       </div>
     } @else {
-      <p class="mb-8 font-mono text-sm text-muted">Nothing here yet. Pick a shirt and a size.</p>
+      <p class="mb-8 text-sm text-muted">Nothing here yet. Pick a shirt and a size.</p>
       <a routerLink="/products" class="btn-primary">Shop Drop 001</a>
     }
   </div>

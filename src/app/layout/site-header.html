@@ -13,7 +13,7 @@
           routerLinkActive
           [routerLinkActiveOptions]="activeOptions"
           ariaCurrentWhenActive="page"
-          class="label-mono text-nav transition-colors hover:text-accent-text"
+          class="label-caps text-nav transition-colors hover:text-accent-text"
           >{{ item.label }}</a
         >
       }
@@ -88,7 +88,7 @@
           [routerLinkActiveOptions]="activeOptions"
           ariaCurrentWhenActive="page"
           (click)="closeMenu()"
-          class="label-mono py-2 text-base text-nav"
+          class="label-caps py-2 text-base text-nav"
           >{{ item.label }}</a
         >
       }
@@ -96,7 +96,7 @@
     <button
       type="button"
       (click)="theme.toggle()"
-      class="label-mono self-start py-2 text-accent-text underline"
+      class="label-caps self-start py-2 text-accent-text underline"
     >
       <span class="dark:hidden">Dark mode</span>
       <span class="hidden dark:inline">Light mode</span>

@@ -51,7 +51,7 @@ Titles and meta descriptions come from the `PageMeta` service (`src/app/core/pag
 
 Tailwind v4 is configured entirely in `src/styles.css` via `@import 'tailwindcss'` and `@theme inline` — there is no `tailwind.config.js`; PostCSS wiring is in `.postcssrc.json`. Colors are semantic tokens (`bg-page`, `text-ink`, `border-line`, `text-accent-text`, ...) defined as CSS custom properties, with a `.dark` override on `<html>`, so components rarely need a `dark:` variant. Light (white, the "Day Session" design) is the default whatever the OS setting; dark is opt-in through the header toggle and remembered in `localStorage`. The gold `accent` is for fills only (2.3:1 as text on white); gold text uses `accent-text`.
 
-Anton (display), DM Sans (text) and Space Mono (labels: nav, prices, sizes) are self-hosted from `public/fonts` with `@font-face` in `src/styles.css`, so the site makes no third-party request at runtime. Adding weights or subsets means adding files there.
+Anton (headlines) and DM Sans (everything else) are self-hosted from `public/fonts` with `@font-face` in `src/styles.css`, so the site makes no third-party request at runtime. Adding weights or subsets means adding files there.
 
 ### Checkout
 

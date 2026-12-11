@@ -17,7 +17,4 @@ import { PRODUCT_IMAGE_WIDTHS, productImageLoader } from '../../core/product-ima
     { provide: IMAGE_CONFIG, useValue: { breakpoints: PRODUCT_IMAGE_WIDTHS } },
   ],
 })
-export class Hero {
-  /** Enough repeats of the banner line to span a wide screen. */
-  protected readonly banner = [1, 2, 3, 4, 5, 6];
-}
+export class Hero {}

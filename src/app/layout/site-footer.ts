@@ -1,12 +1,12 @@
+import { NgOptimizedImage } from '@angular/common';
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-import { CanyonLogo } from './canyon-logo';
 import { footerNav, legalNav, site } from '../core/site';
 
 @Component({
   selector: 'app-site-footer',
-  imports: [CanyonLogo, RouterLink],
+  imports: [NgOptimizedImage, RouterLink],
   templateUrl: './site-footer.html',
 })
 export class SiteFooter {

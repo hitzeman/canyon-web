@@ -49,9 +49,13 @@ Resolvers live in `src/app/app.routes.ts` and their results reach components as 
 
 Titles and meta descriptions come from the `PageMeta` service (`src/app/core/page-meta.ts`), called in each page's constructor — or `ngOnInit` where the value depends on a resolved input, as in `product-detail`. Routes deliberately do not use the router's `title` property, so all pages set metadata the same way.
 
-Tailwind v4 is configured entirely in `src/styles.css` via `@import 'tailwindcss'` and `@theme inline` — there is no `tailwind.config.js`; PostCSS wiring is in `.postcssrc.json`. Theme tokens (`--background`, `--foreground`, font vars) are CSS custom properties with a `prefers-color-scheme` dark override, which is why components pair every color with a `dark:` variant.
+Tailwind v4 is configured entirely in `src/styles.css` via `@import 'tailwindcss'` and `@theme inline` — there is no `tailwind.config.js`; PostCSS wiring is in `.postcssrc.json`. Colors are semantic tokens (`bg-page`, `text-ink`, `border-line`, `text-accent-text`, ...) defined as CSS custom properties, with a `.dark` override on `<html>`, so components rarely need a `dark:` variant. Light (white, the "Day Session" design) is the default whatever the OS setting; dark is opt-in through the header toggle and remembered in `localStorage`. The gold `accent` is for fills only (2.3:1 as text on white); gold text uses `accent-text`.
 
-Geist is self-hosted from `public/fonts` with `@font-face` in `src/styles.css`, so the site makes no third-party request at runtime. Adding weights or subsets means adding files there.
+Anton (headlines) and DM Sans (everything else) are self-hosted from `public/fonts` with `@font-face` in `src/styles.css`, so the site makes no third-party request at runtime. Adding weights or subsets means adding files there.
+
+### Checkout
+
+There is no server, so payment happens on Stripe-hosted Payment Links. The product page sends the chosen size to `/checkout?product=<slug>&size=<size>`, an order-review page prerendered once (empty) and filled in on the client from the query string. Its one emerald button links to the product's Payment Link for that size, set in `paymentLinks` in `src/app/core/products.ts`; a size without one renders the button disabled and the build warns. Set the Stripe page's button colour to the same emerald (`#047857`) in the Stripe dashboard's branding settings.
 
 ### Post-build
 

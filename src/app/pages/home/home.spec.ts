@@ -2,6 +2,7 @@ import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 
+import { getProducts } from '../../core/products';
 import { newsletter } from '../../core/site';
 import { Home } from './home';
 
@@ -12,6 +13,7 @@ describe('Home', () => {
       providers: [provideZonelessChangeDetection(), provideRouter([])],
     });
     const fixture = TestBed.createComponent(Home);
+    fixture.componentRef.setInput('products', await getProducts());
     await fixture.whenStable();
     return fixture.nativeElement as HTMLElement;
   }
@@ -21,27 +23,19 @@ describe('Home', () => {
     expect(el.querySelector('#story')?.getAttribute('tabindex')).toBe('-1');
   });
 
-  it('art-directs the hero: a portrait crop below 3:4, the landscape set above', async () => {
+  it('lists every product, linked to its page', async () => {
     const el = await render();
-    const [portrait, landscape] = el.querySelectorAll('picture source');
-    // The template aligns the width columns, so compare on collapsed whitespace.
-    const srcset = (e: Element) => e.getAttribute('srcset')!.replace(/\s+/g, ' ').trim();
+    const links = [...el.querySelectorAll('app-product-list a')];
+    const products = await getProducts();
+    expect(links.map((a) => a.getAttribute('href'))).toEqual(
+      products.map((p) => `/products/${p.slug}`),
+    );
+  });
 
-    expect(portrait.getAttribute('media')).toBe('(max-aspect-ratio: 3/4)');
-    expect(srcset(portrait)).toContain('/images/hero-beach-portrait-731.webp 731w');
-    expect(srcset(portrait)).toContain('/images/hero-beach-portrait-1461.webp 1461w');
-    // The crop is 3:4, so below that ratio cover always scales it to the box height.
-    expect(portrait.getAttribute('sizes')).toBe('75vh');
-
-    expect(landscape.getAttribute('media')).toBeNull();
-    expect(srcset(landscape)).toContain('/images/hero-beach-640.webp 640w');
-    expect(srcset(landscape)).toContain('/images/hero-beach-2750.webp 2750w');
-
-    // The fallback <img> is the LCP element, so it must not be lazy.
-    const img = el.querySelector('picture img')!;
-    expect(img.getAttribute('src')).toBe('/images/hero-beach-1600.webp');
+  it('loads the hero photo first', async () => {
+    const el = await render();
+    const img = el.querySelector('app-home-hero img')!;
     expect(img.getAttribute('fetchpriority')).toBe('high');
-    expect(img.getAttribute('loading')).not.toBe('lazy');
     expect(img.getAttribute('alt')).toBeTruthy();
   });
 

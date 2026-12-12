@@ -11,14 +11,11 @@
     <link rel="preload" href="/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
     <script>
-      // Apply the theme before first paint: the prerendered HTML can't know the
-      // visitor's choice. Keep in sync with src/app/core/theme.ts.
+      // Apply a saved dark-mode choice before first paint: the prerendered HTML
+      // can't know it. Light is the default whatever the OS setting.
+      // Keep in sync with src/app/core/theme.ts.
       try {
-        var theme = localStorage.getItem('theme');
-        document.documentElement.classList.toggle(
-          'dark',
-          theme ? theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches,
-        );
+        document.documentElement.classList.toggle('dark', localStorage.getItem('theme') === 'dark');
       } catch (e) {}
     </script>
   </head>

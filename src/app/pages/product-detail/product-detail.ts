@@ -1,10 +1,20 @@
 import { IMAGE_CONFIG, IMAGE_LOADER, NgOptimizedImage } from '@angular/common';
-import { Component, ElementRef, OnInit, inject, input, signal, viewChild } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  OnInit,
+  computed,
+  inject,
+  input,
+  linkedSignal,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { PageMeta } from '../../core/page-meta';
 import { PRODUCT_IMAGE_WIDTHS, productImageLoader } from '../../core/product-images';
-import { Product } from '../../core/products';
+import { Product, Size } from '../../core/products';
 
 @Component({
   selector: 'app-product-detail',
@@ -19,8 +29,20 @@ export class ProductDetail implements OnInit {
   /** Bound from the route's `product` resolver via `withComponentInputBinding`. */
   readonly product = input.required<Product>();
 
-  /** Which gallery image is in view; drives the dots. */
+  /** Which gallery image is in view; drives the bars and the counter. */
   protected readonly activeImage = signal(0);
+
+  /** "01 / 05". */
+  protected readonly counter = computed(() => {
+    const pad = (n: number) => String(n).padStart(2, '0');
+    return `${pad(this.activeImage() + 1)} / ${pad(this.product().images.length)}`;
+  });
+
+  /** The chosen size, carried to checkout. Starts on M, the usual pick. */
+  protected readonly size = linkedSignal<Size>(() => {
+    const sizes = this.product().sizes;
+    return sizes.includes('M') ? 'M' : sizes[0];
+  });
 
   private readonly track = viewChild.required<ElementRef<HTMLDivElement>>('track');
   private readonly pageMeta = inject(PageMeta);
@@ -32,7 +54,7 @@ export class ProductDetail implements OnInit {
     this.pageMeta.set(product.name, product.summary);
   }
 
-  /** The scroll position is the source of truth, so swiping and the dots agree. */
+  /** The scroll position is the source of truth, so swiping and the bars agree. */
   protected onTrackScroll(): void {
     const el = this.track().nativeElement;
     if (!el.clientWidth) return;

@@ -1,0 +1,75 @@
+<main id="main" tabindex="-1" class="flex-1 py-10 md:py-20">
+  <div class="mx-auto w-full max-w-xl px-5 md:px-6">
+    <h1 class="mb-8 font-display text-[52px] leading-[0.92] text-ink uppercase">Checkout</h1>
+
+    @if (item(); as item) {
+      <section aria-labelledby="summary-heading" class="border-y border-line py-6">
+        <h2 id="summary-heading" class="sr-only">Order summary</h2>
+        <div class="flex items-center gap-4">
+          <img
+            [ngSrc]="item.product.images[0].src"
+            width="96"
+            height="72"
+            alt=""
+            class="aspect-square w-18 shrink-0 bg-surface object-cover"
+          />
+          <div class="flex flex-1 flex-col gap-1">
+            <span class="font-display text-2xl leading-none text-ink uppercase">{{
+              item.product.name
+            }}</span>
+            <span class="text-[13px] text-muted tracking-wider uppercase"
+              >Size {{ item.size }} · Qty 1</span
+            >
+          </div>
+          <span class="text-base font-bold text-ink">{{ item.product.price }}</span>
+        </div>
+        <dl class="mt-6 flex justify-between text-base font-bold text-ink tracking-wider uppercase">
+          <dt>Subtotal</dt>
+          <dd>{{ item.product.price }}</dd>
+        </dl>
+        <p class="mt-2 text-sm text-muted">Shipping and tax are added on the next step.</p>
+      </section>
+
+      <div class="mt-8 flex flex-col gap-4">
+        @if (item.paymentLink) {
+          <a [href]="item.paymentLink" class="btn-pay w-full">
+            <svg
+              aria-hidden="true"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="5" y="11" width="14" height="10" rx="2" />
+              <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+            </svg>
+            Check out — {{ item.product.price }}
+          </a>
+          <p class="text-center text-sm text-muted">Payment is handled securely by Stripe.</p>
+        } @else {
+          <!-- No Stripe Payment Link for this size yet: see paymentLinks in products.ts. -->
+          <button type="button" disabled class="btn-pay w-full cursor-not-allowed opacity-60">
+            Check out — {{ item.product.price }}
+          </button>
+          <p class="text-center text-sm text-muted">
+            Online checkout opens soon. To order now, email
+            <a [href]="'mailto:' + site.email" class="inline-link">{{ site.email }}</a
+            >.
+          </p>
+        }
+        <a
+          [routerLink]="['/products', item.product.slug]"
+          class="label-caps self-center py-2 font-normal text-accent-text"
+          >Change size</a
+        >
+      </div>
+    } @else {
+      <p class="mb-8 text-sm text-muted">Nothing here yet. Pick a shirt and a size.</p>
+      <a routerLink="/products" class="btn-primary">Shop Drop 001</a>
+    }
+  </div>
+</main>

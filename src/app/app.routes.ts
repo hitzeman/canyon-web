@@ -24,6 +24,7 @@ export const routes: Routes = [
   {
     path: '',
     loadComponent: () => import('./pages/home/home').then((m) => m.Home),
+    resolve: { products: () => getProducts() },
   },
   {
     path: 'about',
@@ -40,6 +41,12 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./pages/product-detail/product-detail').then((m) => m.ProductDetail),
     resolve: { product: productResolver },
+  },
+  {
+    // Prerendered once, empty; the item comes from ?product=&size= on the client.
+    path: 'checkout',
+    loadComponent: () => import('./pages/checkout/checkout').then((m) => m.Checkout),
+    resolve: { catalog: () => getProducts() },
   },
   // One static route per footer page. Static paths are prerendered by the `**`
   // server route, so unlike products/:slug these need no getPrerenderParams.
